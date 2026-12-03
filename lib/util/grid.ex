@@ -7,6 +7,11 @@ defmodule Util.Grid do
     end
   end
 
+  def dimensions(grid) do
+    {max_x, max_y} = grid |> Map.keys() |> Enum.max()
+    {max_x + 1, max_y + 1}
+  end
+
   def forward(position, translation), do: Stream.iterate(position, &step(&1, translation))
 
   def step({x, y}, {dx, dy}), do: {x + dx, y + dy}
