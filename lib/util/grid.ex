@@ -1,16 +1,16 @@
 defmodule Util.Grid do
   def new(input, transform \\ &Function.identity/1) do
-    for {line, y} <- input |> String.split() |> Enum.with_index(),
+    [first | _] = lines = String.split(input)
+    grid = %{dimensions: {String.length(first), length(lines)}}
+
+    for {line, y} <- Enum.with_index(lines),
         {char, x} <- line |> String.graphemes() |> Enum.with_index(),
-        into: Map.new() do
+        into: grid do
       {{x, y}, transform.(char)}
     end
   end
 
-  def dimensions(grid) do
-    {max_x, max_y} = grid |> Map.keys() |> Enum.max()
-    {max_x + 1, max_y + 1}
-  end
+  def dimensions(%{dimensions: dimensions}), do: dimensions
 
   def forward(position, translation), do: Stream.iterate(position, &step(&1, translation))
 
