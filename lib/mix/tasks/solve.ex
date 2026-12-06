@@ -22,7 +22,7 @@ defmodule Mix.Tasks.Solve do
           part = String.to_integer(part)
           {time, solution} = Solution.solve_timed(day, part)
 
-          IO.puts("#{inspect(solution)} #{format_time(time)}")
+          IO.puts("#{solution} #{format_time(time)}")
       end
     else
       IO.puts(:stderr, ANSI.red() <> "This day is not yet implemented.")

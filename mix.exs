@@ -18,6 +18,9 @@ defmodule AdventOfCode.MixProject do
   end
 
   defp deps do
-    [{:req, "~> 0.7.5"}]
+    [
+      {:req, "~> 0.7.5"},
+      {:libgraph, "~> 0.17.1"}
+    ]
   end
 end
